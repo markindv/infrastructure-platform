@@ -21,5 +21,10 @@ pipeline {
                 sh 'test -f jenkins/Dockerfile'
             }
         }
+        stage('Validate Compose') {
+            steps {
+                sh 'docker compose -f compose/docker-compose.yml config'
+            }
+        }
     }
 }
