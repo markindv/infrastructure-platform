@@ -15,6 +15,11 @@ pipeline {
                 sh 'ls -la'
             }
         }
-
+        stage('Check Files') {
+            steps {
+                sh 'test -f compose/docker-compose.yml'
+                sh 'test -f jenkins/Dockerfile'
+            }
+        }
     }
 }
