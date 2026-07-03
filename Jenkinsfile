@@ -38,7 +38,7 @@ pipeline {
         }
         stage('Health Check') {
             steps {
-                sh 'curl -f http://nginx'
+                sh 'docker exec compose_nginx wget -qO- http://localhost'
             }
         }
     }
