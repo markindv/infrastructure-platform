@@ -4,7 +4,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "compose/**"
+      - ".github/workflows/compose-ci.yml"
   pull_request:
+    paths:
+      - "compose/**"
+      - ".github/workflows/compose-ci.yml"
 
 jobs:
   validate-compose:
