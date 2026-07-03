@@ -31,5 +31,10 @@ pipeline {
                 sh 'docker compose -f compose/docker-compose.yml build'
             }
         }
+        stage('Run Containers') {
+            steps {
+                sh 'docker compose -f compose/docker-compose.yml up -d'
+            }
+        }
     }
 }
