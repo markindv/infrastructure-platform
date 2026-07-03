@@ -9,6 +9,12 @@ pipeline {
                 sh 'docker ps'
             }
         }
+        stage('Workspace Info') {
+            steps {
+                sh 'pwd'
+                sh 'ls -la'
+            }
+        }
 
     }
 }
