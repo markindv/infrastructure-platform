@@ -26,5 +26,10 @@ pipeline {
                 sh 'docker compose -f compose/docker-compose.yml config'
             }
         }
+        stage('Build Images') {
+            steps {
+                sh 'docker compose -f compose/docker-compose.yml build'
+            }
+        }
     }
 }
