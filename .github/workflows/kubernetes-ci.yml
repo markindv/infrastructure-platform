@@ -1,0 +1,35 @@
+name: Kubernetes CI
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "kubernetes/**"
+      - ".github/workflows/kubernetes-ci.yml"
+
+  pull_request:
+    paths:
+      - "kubernetes/**"
+      - ".github/workflows/kubernetes-ci.yml"
+
+jobs:
+  validate-helm:
+    name: Validate Helm Chart
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Проверяем синтаксис и структуру Helm Chart
+      - name: Helm lint
+        run: |
+          helm lint ./kubernetes/infrastructure-platform \
+            -f ./kubernetes/infrastructure-platform/values-dev.yaml
+
+      # Проверяем, что Helm может сгенерировать Kubernetes-манифесты
+      - name: Helm template
+        run: |
+          helm template infrastructure-platform \
+            ./kubernetes/infrastructure-platform \
+            -f ./kubernetes/infrastructure-platform/values-dev.yaml
