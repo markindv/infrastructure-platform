@@ -1,0 +1,20 @@
+stages:
+  - validate
+
+validate_helm:
+  stage: validate
+  image:
+    name: alpine/helm:3.17.3
+    entrypoint: [""]
+
+  rules:
+    - changes:
+        - kubernetes/**/*
+        - .gitlab-ci.yml
+
+  script:
+    # Проверяем Helm Chart
+    - helm lint ./kubernetes/infrastructure-platform -f ./kubernetes/infrastructure-platform/values-dev.yaml
+
+    # Проверяем, что Helm успешно рендерит Kubernetes-манифесты
+    - helm template infrastructure-platform ./kubernetes/infrastructure-platform -f ./kubernetes/infrastructure-platform/values-dev.yaml > /dev/null
