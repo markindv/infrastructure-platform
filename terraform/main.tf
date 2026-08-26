@@ -11,11 +11,12 @@ data "yandex_compute_image" "ubuntu" {
   family = "ubuntu-2404-lts-oslogin"
 }
 resource "yandex_compute_instance" "vm" {
-  name = "terraform-vm"
-  zone = "ru-central1-a"
+  name                      = "terraform-vm"
+  zone                      = "ru-central1-a"
+  allow_stopping_for_update = true
   resources {
     cores  = 2
-    memory = 2
+    memory = 4
   }
   boot_disk {
     initialize_params {
