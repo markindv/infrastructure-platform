@@ -6,3 +6,7 @@ terraform/crash.log
 
 # Секреты
 secrets/*.json
+
+# Prometheus local data
+data/
+kubernetes/data/

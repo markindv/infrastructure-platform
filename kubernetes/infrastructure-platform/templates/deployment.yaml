@@ -56,13 +56,33 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with .Values.volumeMounts }}
           volumeMounts:
+            {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- if .Values.monitoring.enabled }}
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
           {{- end }}
-      {{- with .Values.volumes }}
+      {{ if .Values.monitoring.enabled }}
+        - name: nginx-prometheus-exporter
+          image: "{{ .Values.monitoring.exporter.image.repository }}:{{ .Values.monitoring.exporter.image.tag }}"
+          args:
+            - "-nginx.scrape-uri=http://127.0.0.1:80/stub_status"
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.monitoring.exporter.port }}
+              protocol: TCP
+      {{ end }}
       volumes:
+        {{- with .Values.volumes }}
         {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.monitoring.enabled }}
+        - name: nginx-config
+          configMap:
+            name: {{ include "nginx-chart.fullname" . }}-nginx-config
       {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
